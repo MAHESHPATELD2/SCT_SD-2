@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guess the Number Game</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #1e1e2f;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .game-box {
+      background: #2e2e40;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+      text-align: center;
+      width: 350px;
+    }
+    h2 {
+      color: #00c2ff;
+      margin-bottom: 20px;
+    }
+    input, button {
+      padding: 10px;
+      margin: 10px 0;
+      width: 100%;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    button {
+      background: #00c2ff;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #009ec2;
+    }
+    .message {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #ffcc00;
+    }
+  </style>
+</head>
+<body>
+  <div class="game-box">
+    <h2>🎲 Guess the Number!</h2>
+    <p>I'm thinking of a number between 1 and 100.</p>
+    <input type="number" id="guessInput" placeholder="Enter your guess" min="1" max="100">
+    <button onclick="checkGuess()">Submit Guess</button>
+    <div class="message" id="message"></div>
+  </div>
+
+  <script>
+    let randomNumber = Math.floor(Math.random() * 100) + 1;
+
+    function checkGuess() {
+      let userGuess = parseInt(document.getElementById("guessInput").value);
+      let message = document.getElementById("message");
+
+      if (isNaN(userGuess)) {
+        message.textContent = "⚠️ Please enter a number!";
+        return;
+      }
+
+      if (userGuess < randomNumber) {
+        message.textContent = "🔽 Too low! Try again.";
+      } else if (userGuess > randomNumber) {
+        message.textContent = "🔼 Too high! Try again.";
+      } else {
+        message.textContent = "🎉 Correct! You guessed the number!";
+      }
+    }
+  </script>
+</body>
+</html>
